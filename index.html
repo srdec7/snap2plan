@@ -1,0 +1,150 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snap2Plan</title>
+    <meta name="theme-color" content="#151515" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Snap2Plan" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" />
+    <link rel="apple-touch-icon" href="./assets/icon.svg" />
+    <link rel="stylesheet" href="./styles.css?v=12" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-chip chip-a"></span>
+            <span class="brand-chip chip-b"></span>
+            <span class="brand-chip chip-c"></span>
+          </div>
+          <div class="brand-copy">
+            <p class="eyebrow">Your screenshot inbox</p>
+            <h1>Snap2Plan</h1>
+          </div>
+        </div>
+        <button id="clearAll" class="icon-button" type="button" aria-label="Clear saved items">Clear</button>
+      </header>
+
+      <main class="screen">
+        <section id="capture" class="view active-view" aria-labelledby="captureTitle">
+          <div class="hero-strip">
+            <div>
+              <p class="eyebrow">Capture</p>
+              <h2 id="captureTitle">Turn a screenshot into something you can act on.</h2>
+            </div>
+            <button id="loadSample" class="soft-button" type="button">Try sample</button>
+          </div>
+
+          <div class="flow-stack">
+            <section class="flow-card step-card active-step">
+              <div class="step-head">
+                <span class="step-number">1</span>
+                <div>
+                  <h3>Add screenshot</h3>
+                  <p>Take a photo, choose a saved screenshot, or drop an image file.</p>
+                </div>
+              </div>
+
+              <label id="dropZone" class="upload-zone" for="imageInput">
+                <input id="imageInput" type="file" accept="image/*" />
+                <span class="upload-symbol" aria-hidden="true">+</span>
+                <strong>Choose screenshot</strong>
+                <span>Tickets, bookings, returns, flyers, DMs, emails.</span>
+              </label>
+
+              <figure id="previewFrame" class="preview-frame empty">
+                <img id="previewImage" alt="Uploaded screenshot preview" />
+                <figcaption id="previewCaption">No screenshot selected yet</figcaption>
+              </figure>
+            </section>
+
+            <section class="flow-card step-card">
+              <div class="step-head">
+                <span class="step-number">2</span>
+                <div>
+                  <h3>Check text</h3>
+                  <p>The app reads the screenshot. If the text looks wrong, fix it here.</p>
+                </div>
+                <span id="ocrBadge" class="status-pill">Ready</span>
+              </div>
+
+              <textarea id="sourceText" spellcheck="false" placeholder="Text from your screenshot will appear here. You can edit it before creating the result."></textarea>
+              <p class="field-help">Bad OCR happens sometimes. Fix the text, then tap Create result.</p>
+              <div class="button-row"><button id="analyzeText" class="primary-button" type="button">Create result</button></div>
+              <p id="resultStatus" class="result-status">Type or paste text here. Step 3 will update automatically.</p>
+            </section>
+
+            <section id="resultSection" class="flow-card step-card"><div class="step-head"><span class="step-number">3</span>
+                <div>
+                  <h3>Review result</h3><p>This is the clean card made from the text above.</p>
+                </div>
+                <span id="confidenceBadge" class="status-pill quiet">Waiting</span>
+              </div>
+
+              <div id="emptyState" class="empty-result">
+                <strong>No result yet</strong><span>After the text is read, the result card will appear here.</span>
+              </div>
+
+              <div id="resultStack" class="result-stack" hidden></div>
+            </section>
+
+            <section id="saveSection" class="flow-card step-card save-card">
+              <div class="step-head">
+                <span class="step-number">4</span>
+                <div>
+                  <h3>Choose where to save</h3><p>The app suggests a category. Change it if needed, then save.</p>
+                </div>
+              </div>
+              <div id="categoryPicker" class="category-picker"></div>
+              <button id="savePacket" class="save-button" type="button" disabled>Create a result first</button>
+            </section>
+          </div>
+        </section>
+
+        <section id="library" class="view" aria-labelledby="libraryTitle">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Saved</p>
+              <h2 id="libraryTitle">Library</h2>
+            </div>
+            <span id="savedCount" class="count-pill">0 items</span>
+          </div>
+          <div id="categoryTabs" class="category-tabs"></div>
+          <div id="libraryList" class="library-list"></div>
+        </section>
+
+        <section id="timeline" class="view" aria-labelledby="timelineTitle">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Sorted by date</p>
+              <h2 id="timelineTitle">Timeline</h2>
+            </div>
+          </div>
+          <div id="timelineList" class="timeline-list"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-button active" data-target="capture" type="button"><span class="nav-glyph">+</span><strong>Add</strong></button>
+        <button class="nav-button" data-target="library" type="button"><span class="nav-glyph">[]</span><strong>Library</strong></button>
+        <button class="nav-button" data-target="timeline" type="button"><span class="nav-glyph">::</span><strong>Timeline</strong></button>
+      </nav>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./vendor/tesseract/tesseract.min.js"></script>
+    <script src="./app.js?v=12"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+      }
+    </script>
+  </body>
+</html>
+
+
+

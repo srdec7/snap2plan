@@ -1,0 +1,21 @@
+﻿{
+  "name": "Snap2Plan",
+  "short_name": "Snap2Plan",
+  "description": "Turn screenshots into clean plans, calendar cards, and saved action items.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6ef",
+  "theme_color": "#151515",
+  "orientation": "portrait",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,16 @@
+﻿{
+  "appId": "app.snap2plan.mobile",
+  "appName": "Snap2Plan",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#f4f6ef",
+      "showSpinner": false
+    }
+  }
+}

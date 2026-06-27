@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Snap2Plan icon">
+  <rect width="1024" height="1024" rx="220" fill="#151515"/>
+  <path d="M264 254h342c92 0 164 72 164 164v352H418c-92 0-164-72-164-164V254z" fill="#f4f6ef"/>
+  <path d="M360 354h304v84H360z" fill="#3165ce"/>
+  <path d="M360 500h222v76H360z" fill="#6f8f77"/>
+  <path d="M360 638h300v76H360z" fill="#d89928"/>
+  <circle cx="708" cy="646" r="108" fill="#e55d3f"/>
+  <path d="M660 648l34 34 70-84" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
